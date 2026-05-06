@@ -11,6 +11,7 @@ ament_python_install_package(pymoveit2)
 # Install examples
 set(EXAMPLES_DIR examples)
 set(CUSTOM_SCRIPTS_DIR custom_scripts)
+set(THINKGRASP_DIR thinkgrasp)
 install(PROGRAMS
     ${EXAMPLES_DIR}/ex_allow_collisions.py
     ${EXAMPLES_DIR}/ex_clear_planning_scene.py
@@ -23,8 +24,18 @@ install(PROGRAMS
     ${EXAMPLES_DIR}/ex_orientation_path_constraint.py
     ${EXAMPLES_DIR}/ex_pose_goal.py
     ${EXAMPLES_DIR}/ex_servo.py
+    ${CUSTOM_SCRIPTS_DIR}/panda_gripper_control.py
+    ${CUSTOM_SCRIPTS_DIR}/panda_keyboard_cartesian_jog.py
     ${CUSTOM_SCRIPTS_DIR}/panda_joint_goal.py
     ${CUSTOM_SCRIPTS_DIR}/panda_pose_goal.py
+    ${CUSTOM_SCRIPTS_DIR}/panda_ready.py
+    ${THINKGRASP_DIR}/send_grasp_request.py
+    DESTINATION lib/${PROJECT_NAME}
+)
+
+install(FILES
+    ${THINKGRASP_DIR}/__init__.py
+    ${THINKGRASP_DIR}/client.py
     DESTINATION lib/${PROJECT_NAME}
 )
 
