@@ -25,18 +25,27 @@ install(PROGRAMS
     ${EXAMPLES_DIR}/ex_pose_goal.py
     ${EXAMPLES_DIR}/ex_servo.py
     ${CUSTOM_SCRIPTS_DIR}/panda_gripper_control.py
-    ${CUSTOM_SCRIPTS_DIR}/panda_keyboard_cartesian_jog.py
     ${CUSTOM_SCRIPTS_DIR}/panda_joint_goal.py
     ${CUSTOM_SCRIPTS_DIR}/panda_pose_goal.py
     ${CUSTOM_SCRIPTS_DIR}/panda_ready.py
     ${THINKGRASP_DIR}/send_grasp_request.py
+    ${THINKGRASP_DIR}/send_grasp_request_realrobot.py
+    ${THINKGRASP_DIR}/grasp_pipeline_realrobot.py
+    ${THINKGRASP_DIR}/test_camera_rgbd_pointcloud.py
+    ${THINKGRASP_DIR}/test_camera_tf.py
     DESTINATION lib/${PROJECT_NAME}
 )
 
 install(FILES
     ${THINKGRASP_DIR}/__init__.py
     ${THINKGRASP_DIR}/client.py
+    ${THINKGRASP_DIR}/client_realrobot.py
     DESTINATION lib/${PROJECT_NAME}
+)
+
+install(DIRECTORY
+    launch
+    DESTINATION share/${PROJECT_NAME}
 )
 
 # Setup the project
